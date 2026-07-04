@@ -1,0 +1,303 @@
+/*
+ * Compact table spacing for Obsidian Live Preview and Reading View.
+ * Keeps Markdown tables close to the preceding heading or paragraph.
+ */
+
+/* Apple OS style: system typography and soft neutral surfaces. */
+body.theme-light {
+  --font-text-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-monospace-theme: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --background-primary: #ffffff;
+  --background-primary-alt: #fbfbfd;
+  --background-secondary: #fbfbfd;
+  --background-secondary-alt: #f5f5f7;
+  --background-modifier-border: #e5e5ea;
+  --background-modifier-hover: #f5f5f7;
+  --background-modifier-active-hover: #eeeeef;
+  --text-normal: #1d1d1f;
+  --text-muted: #6e6e73;
+  --text-faint: #86868b;
+  --interactive-accent: #007aff;
+  --interactive-accent-hover: #0a84ff;
+  --interactive-normal: #ffffff;
+  --interactive-hover: #f5f5f7;
+  --link-color: #0066cc;
+  --link-color-hover: #007aff;
+  --divider-color: #e5e5ea;
+  --tab-container-background: #fbfbfd;
+  --titlebar-background: #fbfbfd;
+  --titlebar-background-focused: #fbfbfd;
+  --ribbon-background: #fbfbfd;
+  --nav-item-background-hover: #f5f5f7;
+  --nav-item-background-active: #ededf0;
+  --nav-item-color-active: #1d1d1f;
+  --table-header-background: #f5f5f7;
+  --table-border-color: #e5e5ea;
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+}
+
+body.theme-light,
+.theme-light .app-container,
+.theme-light .workspace,
+.theme-light .workspace-split,
+.theme-light .workspace-tabs,
+.theme-light .workspace-leaf,
+.theme-light .workspace-tab-container,
+.theme-light .titlebar,
+.theme-light .status-bar {
+  background: #ffffff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif !important;
+}
+
+.theme-light .workspace-ribbon,
+.theme-light .workspace-sidedock-vault-profile,
+.theme-light .mod-sidedock .workspace-leaf-content,
+.theme-light .workspace-tabs .workspace-leaf {
+  background: #fbfbfd !important;
+}
+
+.theme-light .workspace-ribbon,
+.theme-light .workspace-split.mod-left-split,
+.theme-light .workspace-split.mod-right-split,
+.theme-light .workspace-leaf-resize-handle,
+.theme-light .sidebar-toggle-button,
+.theme-light .view-header {
+  border-color: #e5e5ea !important;
+}
+
+.theme-light .view-header,
+.theme-light .workspace-tab-header-container,
+.theme-light .mod-top .workspace-tab-header-container,
+.theme-light .titlebar {
+  background: #fbfbfd !important;
+  border-bottom: 1px solid #e5e5ea !important;
+}
+
+.theme-light .workspace-tab-header {
+  border-radius: 9px 9px 0 0 !important;
+  color: #6e6e73;
+  margin: 4px 2px 0;
+}
+
+.theme-light .workspace-tab-header.is-active {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 -1px 0 #e5e5ea inset, 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.theme-light .clickable-icon,
+.theme-light .workspace-ribbon .side-dock-ribbon-action,
+.theme-light .view-action,
+.theme-light .titlebar-button {
+  border-radius: 8px !important;
+  color: #6e6e73;
+}
+
+.theme-light .clickable-icon:hover,
+.theme-light .workspace-ribbon .side-dock-ribbon-action:hover,
+.theme-light .view-action:hover,
+.theme-light .titlebar-button:hover {
+  background: #f2f2f7 !important;
+  color: #1d1d1f !important;
+}
+
+.theme-light .nav-folder-title,
+.theme-light .nav-file-title,
+.theme-light .tree-item-self,
+.theme-light .suggestion-item,
+.theme-light .vertical-tab-nav-item {
+  border-radius: 8px !important;
+  color: #3a3a3c;
+  min-height: 28px;
+}
+
+.theme-light .nav-folder-title:hover,
+.theme-light .nav-file-title:hover,
+.theme-light .tree-item-self:hover,
+.theme-light .suggestion-item.is-selected,
+.theme-light .vertical-tab-nav-item:hover {
+  background: #f5f5f7 !important;
+}
+
+.theme-light .nav-file-title.is-active,
+.theme-light .tree-item-self.is-active,
+.theme-light .vertical-tab-nav-item.is-active {
+  background: #ededf0 !important;
+  color: #1d1d1f !important;
+  font-weight: 600;
+}
+
+.theme-light .search-input-container input,
+.theme-light input[type="text"],
+.theme-light input[type="search"],
+.theme-light textarea {
+  background: #f5f5f7 !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 9px !important;
+  color: #1d1d1f;
+}
+
+.theme-light .search-input-container input:focus,
+.theme-light input[type="text"]:focus,
+.theme-light input[type="search"]:focus,
+.theme-light textarea:focus {
+  border-color: rgba(0, 122, 255, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12) !important;
+}
+
+.theme-light .markdown-source-view,
+.theme-light .markdown-preview-view {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif !important;
+  color: var(--text-normal);
+  background: #ffffff !important;
+}
+
+.theme-light .markdown-source-view .cm-content,
+.theme-light .markdown-preview-view .markdown-preview-sizer {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif !important;
+  color: var(--text-normal);
+  background: #ffffff;
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.theme-light .markdown-preview-view .markdown-preview-sizer,
+.theme-light .markdown-source-view .cm-contentContainer {
+  background: #ffffff;
+}
+
+.theme-light .markdown-source-view .cm-scroller,
+.theme-light .markdown-preview-view .markdown-preview-sizer {
+  background: #ffffff;
+}
+
+.theme-light .markdown-source-view .cm-contentContainer,
+.theme-light .markdown-preview-view .markdown-preview-sizer {
+  max-width: 940px;
+}
+
+.theme-light .markdown-source-view .cm-content {
+  padding-top: 28px !important;
+  padding-bottom: 72px !important;
+}
+
+.theme-light .markdown-preview-view .markdown-preview-sizer {
+  padding-top: 28px !important;
+  padding-bottom: 72px !important;
+}
+
+.theme-light .markdown-source-view .cm-line,
+.theme-light .markdown-preview-view p,
+.theme-light .markdown-preview-view li {
+  line-height: 1.62;
+}
+
+.theme-light .markdown-source-view .cm-header,
+.theme-light .markdown-preview-view h1,
+.theme-light .markdown-preview-view h2,
+.theme-light .markdown-preview-view h3,
+.theme-light .markdown-preview-view h4 {
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.theme-light .markdown-preview-view h1,
+.theme-light .markdown-preview-view h2 {
+  border-bottom-color: #e5e5ea !important;
+}
+
+.theme-light ::selection {
+  background: rgba(0, 122, 255, 0.16);
+}
+
+.theme-light ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.theme-light ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.theme-light ::-webkit-scrollbar-thumb {
+  background: rgba(60, 60, 67, 0.22);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(60, 60, 67, 0.32);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Live Preview/Edit mode: shrink blank spacer lines before rendered tables. */
+.markdown-source-view.mod-cm6 .cm-line:empty,
+.markdown-source-view.mod-cm6 .cm-line:has(> br:only-child) {
+  line-height: 0.35 !important;
+  min-height: 0.35em !important;
+  height: 0.35em !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line:empty::before,
+.markdown-source-view.mod-cm6 .cm-line:has(> br:only-child)::before {
+  height: 0 !important;
+}
+
+/* Some table plugins/renderers wrap the rendered table in block embeds. */
+.markdown-source-view.mod-cm6 .cm-embed-block,
+.markdown-source-view.mod-cm6 .cm-html-embed,
+.markdown-source-view.mod-cm6 .HyperMD-table-row {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Live Preview table widgets and their wrappers. */
+.markdown-source-view.mod-cm6 .cm-table-widget,
+.markdown-source-view.mod-cm6 .cm-embed-block:has(table),
+.markdown-source-view.mod-cm6 .table-wrapper,
+.markdown-source-view.mod-cm6 .markdown-rendered table {
+  margin-top: 0 !important;
+  margin-bottom: 6px !important;
+}
+
+/* Automatically give Markdown table headers a soft gray background. */
+.markdown-source-view.mod-cm6 .markdown-rendered table thead th,
+.markdown-source-view.mod-cm6 .cm-table-widget table thead th,
+.markdown-source-view.mod-cm6 .cm-embed-block table thead th,
+.markdown-preview-view table thead th {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  font-weight: 700;
+}
+
+/* Reading View: keep table containers tight as well. */
+.markdown-preview-view .el-table,
+.markdown-preview-view .table-wrapper,
+.markdown-preview-view table {
+  margin-top: 0 !important;
+  margin-bottom: 6px !important;
+}
+
+.theme-light .markdown-source-view table,
+.theme-light .markdown-preview-view table {
+  border-color: #e5e5ea !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.theme-light .markdown-source-view th,
+.theme-light .markdown-source-view td,
+.theme-light .markdown-preview-view th,
+.theme-light .markdown-preview-view td {
+  border-color: #e5e5ea !important;
+  padding: 7px 10px !important;
+}
